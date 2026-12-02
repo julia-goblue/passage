@@ -1,51 +1,44 @@
 import { useEffect, useState } from 'react'
 import Home from './components/Home.jsx'
+import Explore from './components/Explore.jsx'
+import Program from './components/Program.jsx'
 import Apply from './components/Apply.jsx'
-import People from './components/People.jsx'
-import Treks from './components/Treks.jsx'
-import You from './components/You.jsx'
+import Partners from './components/Partners.jsx'
 
-const KEY = 'passage.v2'
+const KEY = 'passage.v4'
 
 function load() {
   try {
     const raw = localStorage.getItem(KEY)
-    return raw ? JSON.parse(raw) : null
+    return raw ? JSON.parse(raw) : {}
   } catch {
-    return null
+    return {}
   }
 }
 
 export default function App() {
-  const saved = load()
-  const [view, setView] = useState(saved?.profile ? 'people' : 'home')
-  const [profile, setProfile] = useState(saved?.profile ?? null)
-  const [member, setMember] = useState(Boolean(saved?.member))
-  const [plan, setPlan] = useState(saved?.plan ?? null)
-  const [notes, setNotes] = useState(saved?.notes ?? {})
-  const [rsvps, setRsvps] = useState(saved?.rsvps ?? {})
-  const [askPay, setAskPay] = useState(0)
-  const [payFor, setPayFor] = useState(null)
+  const [saved] = useState(load)
+  const [view, setView] = useState('home')
+  const [answers, setAnswers] = useState(saved.answers ?? null)
+  const [notes, setNotes] = useState(saved.notes ?? {})
+  const [profile, setProfile] = useState(saved.profile ?? null)
+  const [paid, setPaid] = useState(Boolean(saved.paid))
+  const [rsvps, setRsvps] = useState(saved.rsvps ?? {})
+  const [partner, setPartner] = useState(saved.partner ?? {})
 
   useEffect(() => {
-    localStorage.setItem(KEY, JSON.stringify({ profile, member, plan, notes, rsvps }))
-  }, [profile, member, plan, notes, rsvps])
+    localStorage.setItem(KEY, JSON.stringify({ answers, notes, profile, paid, rsvps, partner }))
+  }, [answers, notes, profile, paid, rsvps, partner])
 
-  function reset() {
-    localStorage.removeItem(KEY)
-    setProfile(null)
-    setMember(false)
-    setPlan(null)
-    setNotes({})
-    setRsvps({})
-    setView('home')
-  }
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [view])
 
   const links = [
     ['home', 'Passage'],
-    ['people', 'Shortlist'],
-    ['treks', 'Treks'],
-    ['you', 'You'],
+    ['explore', 'Explore'],
+    ['program', 'Cohorts'],
+    ['partners', 'For companies'],
   ]
 
   return (
@@ -64,77 +57,51 @@ export default function App() {
             </button>
           ))}
         </nav>
-        {!profile && view !== 'apply' && (
-          <button className="btn solid small" type="button" onClick={() => setView('apply')}>
-            Apply
-          </button>
-        )}
       </header>
 
       {view === 'home' && (
         <Home
+          answers={answers}
+          onExplore={() => setView('explore')}
+          onProgram={() => setView('program')}
+        />
+      )}
+      {view === 'explore' && (
+        <Explore
+          answers={answers}
+          notes={notes}
+          onAnswers={setAnswers}
+          onNote={(id, text) => setNotes((current) => ({ ...current, [id]: text }))}
+          onProgram={() => setView('program')}
+        />
+      )}
+      {view === 'program' && (
+        <Program
+          answers={answers}
           profile={profile}
+          paid={paid}
+          rsvps={rsvps}
           onApply={() => setView('apply')}
-          onShortlist={() => setView('people')}
+          onExplore={() => setView('explore')}
+          onPay={() => setPaid(true)}
+          onRsvp={(id) => setRsvps((current) => ({ ...current, [id]: true }))}
         />
       )}
       {view === 'apply' && (
         <Apply
           initial={profile}
-          onCancel={() => setView(profile ? 'you' : 'home')}
+          answers={answers}
+          onCancel={() => setView('program')}
           onDone={(next) => {
             setProfile(next)
-            setView('people')
+            setView('program')
           }}
         />
       )}
-      {view === 'people' && (
-        <People
-          profile={profile}
-          notes={notes}
-          member={member}
-          onApply={() => setView('apply')}
-          onNote={(id, text) => setNotes((current) => ({ ...current, [id]: text }))}
-          onUpgrade={(person) => {
-            setPayFor(person)
-            setView('treks')
-            setAskPay((count) => count + 1)
-          }}
-        />
-      )}
-      {view === 'treks' && (
-        <Treks
-          profile={profile}
-          member={member}
-          plan={plan}
-          rsvps={rsvps}
-          askPay={askPay}
-          payFor={payFor}
-          onJoin={(nextPlan) => {
-            setMember(true)
-            setPlan(nextPlan)
-            setPayFor(null)
-          }}
-          onRsvp={(id) => setRsvps((current) => ({ ...current, [id]: true }))}
-        />
-      )}
-      {view === 'you' && (
-        <You
-          profile={profile}
-          notes={notes}
-          member={member}
-          plan={plan}
-          onEdit={() => setView('apply')}
-          onUpgrade={() => {
-            setPayFor(null)
-            setView('treks')
-            setAskPay((count) => count + 1)
-          }}
-          onCancelPlan={() => {
-            setMember(false)
-            setPlan(null)
-          }}
-          onReset={reset}
+      {view === 'partners' && (
+        <Partners
+          partner={partner}
+          onSubmit={(kind, form) => setPartner((current) => ({ ...current, [kind]: form }))}
         />
       )}
     </div>
