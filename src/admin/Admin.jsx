@@ -1,7 +1,10 @@
 import { useMemo, useState } from 'react'
 import { GOALS, computeStats, toCsv } from './stats.js'
 import { connected, devEvents } from '../tracking.js'
-import { MAJORS } from '../data.js'
+import { COHORTS, FIELDS } from '../data.js'
+
+const fieldName = (id) => FIELDS.find((field) => field.id === id)?.label || id
+const cohortName = (id) => COHORTS.find((cohort) => cohort.id === id)?.name || id
 
 const URL = import.meta.env.VITE_SUPABASE_URL
 const KEY = import.meta.env.VITE_SUPABASE_ANON_KEY
@@ -104,7 +107,7 @@ export default function Admin() {
     <main className="admin">
       <header className="admin-head">
         <div>
-          <p className="eyebrow">Passage · assumption test</p>
+          <p className="eyebrow">Lilypath · assumption test</p>
           <h1>Demo stats</h1>
           {local && <p className="fine">Local test mode: showing events from this browser only. Not connected to Supabase.</p>}
         </div>
@@ -129,20 +132,24 @@ export default function Admin() {
         <h2>What this demo is testing</h2>
         <ol>
           <li>
+            <strong>“Seniors and early post-grads don’t know specifically what they want to do.”</strong>
+            <span>Evidence: how many pick “I’m not sure yet” and how many finish the quiz.</span>
+          </li>
+          <li>
             <strong>“Seniors and early post-grads would use the platform to map out potential careers.”</strong>
-            <span>Evidence: do users actually explore tracks? (tracks viewed, lily pads clicked, branches explored, time spent)</span>
+            <span>Evidence: quiz completion, profiles viewed and paths explored per session.</span>
           </li>
           <li>
             <strong>“Seniors and early post-grads are interested in joining a cohort program.”</strong>
-            <span>Evidence: do users click “Join the cohort,” and how interested are they? (click rate, 1–5 interest rating)</span>
+            <span>Evidence: the “Join” click rate and 1–5 interest ratings. Fake-door test: no payment, no pricing.</span>
           </li>
         </ol>
         <p className="group-label">Success criteria</p>
         <ul className="criteria">
-          <Criterion ok={clickOk} label="At least 30% of visitors click “Join the cohort”" value={`${pct(s.clickRate)} now`} />
+          <Criterion ok={clickOk} label="At least 30% of visitors click “Join this cohort”" value={`${pct(s.clickRate)} now`} />
           <Criterion
             ok={interestOk}
-            label="At least 50% of those who rate their interest give it a 4 or 5"
+            label="At least 50% of interest ratings are 4 or 5"
             value={s.ratingsCount ? `${pct(s.highShare)} now` : 'No ratings yet'}
           />
           <Criterion ok={inPersonOk} label="At least 25 in-person participants (rubric)" value={`${s.inPerson} so far`} />
@@ -151,27 +158,33 @@ export default function Admin() {
       </section>
 
       <section className="admin-card">
-        <h2>Assumption 1 · Use of the platform</h2>
+        <h2>Assumption 1 · They don’t know specifically what they want</h2>
         <div className="tiles">
-          <Tile label="Unique visitors" value={s.visitors} />
-          <Tile label="Viewed at least 1 track" value={pct(s.viewedTrackShare)} />
-          <Tile label="Lily pads clicked per visitor" value={num(s.padsPerSession)} />
-          <Tile label="Branches explored per visitor" value={num(s.branchesPerSession)} />
-          <Tile label="Avg. time on site" value={`${num(s.avgMinutes)} min`} />
-        </div>
-        <div className="ranks">
-          <Ranking
-            title="Most-viewed majors"
-            rows={s.topMajors.map(([id, total]) => [MAJORS.find((major) => major.id === id)?.label || id, total])}
-          />
-          <Ranking title="Most-viewed tracks" rows={s.topTracks} />
+          <Tile label="Started the quiz" value={s.quizStarted} />
+          <Tile label="Picked “I’m not sure yet”" value={pct(s.notSureShare)} note={`${s.notSureCount} of ${s.quizStarted} who started`} />
+          <Tile label="Quiz completion rate" value={pct(s.completionRate)} note={`${s.completedCount} of ${s.quizStarted} finished`} />
         </div>
       </section>
 
       <section className="admin-card">
-        <h2>Assumption 2 · Cohort interest</h2>
+        <h2>Assumption 2 · They’d use it to map out careers</h2>
         <div className="tiles">
-          <Tile label="“Join the cohort” clicks" value={s.cohortClicks} />
+          <Tile label="Unique visitors" value={s.visitors} />
+          <Tile label="Professionals viewed per visitor" value={num(s.prosPerSession)} />
+          <Tile label="Lily pads clicked per visitor" value={num(s.padsPerSession)} />
+          <Tile label="Used Compare paths" value={pct(s.compareShare)} />
+          <Tile label="Avg. time on site" value={`${num(s.avgMinutes)} min`} />
+        </div>
+        <div className="ranks">
+          <Ranking title="Most-picked fields" rows={s.topFields.map(([id, total]) => [fieldName(id), total])} />
+          <Ranking title="Most-landed cohorts" rows={s.topCohorts.map(([id, total]) => [cohortName(id), total])} />
+        </div>
+      </section>
+
+      <section className="admin-card">
+        <h2>Assumption 3 · Interest in a cohort program</h2>
+        <div className="tiles">
+          <Tile label="“Join” clicks" value={s.cohortClicks} />
           <Tile label="Click rate (visitors who clicked)" value={pct(s.clickRate)} note={`${s.clickedSessions} of ${s.visitors}`} />
           <Tile label="Interest ratings" value={s.ratingsCount} />
           <Tile label="Average rating" value={s.ratingsCount ? `${num(s.avgRating)} / 5` : '–'} />
@@ -220,7 +233,7 @@ function Ranking({ title, rows }) {
           ))}
         </ol>
       ) : (
-        <p className="quiet">No tracks viewed yet.</p>
+        <p className="quiet">Nothing yet.</p>
       )}
     </div>
   )

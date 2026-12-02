@@ -26,9 +26,15 @@ export function computeStats(allEvents, emailsBySource = {}, filter = 'all') {
     return (Math.max(...times) - Math.min(...times)) / 60000
   })
 
-  const views = of('track_viewed')
-  const clicks = of('cohort_button_clicked')
-  const clickedSessions = sessionsWith('cohort_button_clicked')
+  // Quiz: the first pick on the start screen has no "via"; "not sure" routing adds one with via.
+  const firstPicks = of('field_selected').filter((event) => !event.props?.via)
+  const started = new Set(firstPicks.map((event) => event.session_id))
+  const notSure = new Set(firstPicks.filter((event) => event.props?.field === 'not_sure').map((event) => event.session_id))
+  const completed = new Set(of('quiz_completed').map((event) => event.session_id))
+  const ofStarted = (set) => (started.size ? [...set].filter((id) => started.has(id)).length / started.size : 0)
+
+  const clicks = of('cohort_join_clicked')
+  const clickedSessions = sessionsWith('cohort_join_clicked')
 
   // One rating per session: the latest one counts.
   const latest = new Map()
@@ -49,12 +55,17 @@ export function computeStats(allEvents, emailsBySource = {}, filter = 'all') {
 
   return {
     visitors,
-    viewedTrackShare: share(sessionsWith('track_viewed')),
+    quizStarted: started.size,
+    notSureShare: ofStarted(notSure),
+    notSureCount: notSure.size,
+    completionRate: ofStarted(completed),
+    completedCount: [...completed].filter((id) => started.has(id)).length,
+    prosPerSession: visitors ? of('professional_viewed').length / visitors : 0,
     padsPerSession: visitors ? of('lily_pad_clicked').length / visitors : 0,
-    branchesPerSession: visitors ? of('branch_chosen').length / visitors : 0,
+    compareShare: share(sessionsWith('compare_used')),
     avgMinutes: minutes.length ? minutes.reduce((a, b) => a + b, 0) / minutes.length : 0,
-    topMajors: count(views.map((event) => event.props?.major)),
-    topTracks: count(views.map((event) => event.props?.title || event.props?.track)),
+    topFields: count(of('field_selected').map((event) => event.props?.field).filter((field) => field !== 'not_sure')),
+    topCohorts: count(of('quiz_completed').map((event) => event.props?.cohort)),
     cohortClicks: clicks.length,
     clickedSessions,
     clickRate: share(clickedSessions),

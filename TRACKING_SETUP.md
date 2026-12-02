@@ -34,6 +34,7 @@ own browser only.
 
 ## Deploy
 
+The site is called Lilypath; the GitHub repo is still named `passage`, so the links keep that name.
 Merging into `main` publishes to GitHub Pages automatically (see `.github/workflows/pages.yml`).
 
 - In-person link: https://julia-goblue.github.io/passage/?src=inperson
@@ -48,16 +49,26 @@ browser) and the `src` tag from the link.
 | Event | Extra details |
 | --- | --- |
 | `page_view` | page |
-| `track_viewed` | major, track |
-| `lily_pad_clicked` | major, track, pad, role |
-| `branch_chosen` | major, track, from, to, role |
-| `cohort_button_clicked` | where it was clicked (header, home, or a track) |
-| `cohort_interest_submitted` | rating 1–5, whether an email was given |
+| `field_selected` | field (`not_sure` for "I'm not sure yet"; `via: not_sure` when the mini-quiz routes to a field) |
+| `quiz_answer` | question, answer |
+| `quiz_completed` | cohort, field |
+| `cohort_viewed` | cohort |
+| `professional_viewed` | cohort, professional |
+| `lily_pad_clicked` | cohort, professional, pad |
+| `compare_used` | cohort, professionals compared |
+| `cohort_join_clicked` | where it was clicked, cohort if known |
+| `cohort_interest_submitted` | rating 1–5, cohort if known, whether an email was given |
 
 Emails go to a separate `emails` table with no session ID, and the stats page only
 ever shows a count.
 
-## Swapping in real career tracks
+## Swapping in real data
 
-Edit `src/data/tracks.sample.json`. Each track has `pads`; each pad lists where the frog
-can jump next in `next`. `theirPath` is the route the professional actually took.
+All three files in `src/data/` are sample data:
+
+- `quiz.sample.json`: the questions. Each answer either leads to another question
+  (`next`) or lands on a cohort (`cohort`).
+- `cohorts.sample.json`: the niche cohorts, each tied to a field.
+- `professionals.sample.json`: the people. Each has a `path` of steps (role, company
+  type, years, `hop`, skills, how they got there, advice). A `hop` of "Switched fields",
+  "Back to school", "Moved sideways" or "Changed companies" makes the path zigzag.
