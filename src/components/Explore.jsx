@@ -1,79 +1,47 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import Pond from './Pond.jsx'
-import TrackMap from './TrackMap.jsx'
-import { majorById, trackById, tracksForMajor } from '../logic.js'
-import { track as log } from '../tracking.js'
+import QuizResult from './QuizResult.jsx'
+import CohortPage from './CohortPage.jsx'
+import { cohortById } from '../logic.js'
 
-export default function Explore({ answers, onAnswers, onJoin }) {
-  const current = trackById(answers?.track)
-  const [hopping, setHopping] = useState(!current)
-  const [hops, setHops] = useState(0)
-  const logged = useRef(null)
+// Quiz → result → cohort page.
+export default function Explore({ saved, onSave, onJoin }) {
+  const result = cohortById(saved?.result)
+  const [view, setView] = useState(result ? 'result' : 'quiz')
+  const [cohortId, setCohortId] = useState(null)
 
-  useEffect(() => {
-    if (hopping || !current || logged.current === current.id) return
-    logged.current = current.id
-    log('track_viewed', { major: current.major, track: current.id, title: current.title })
-  }, [hopping, current])
-
-  const onProgress = useCallback((count) => setHops(count), [])
-
-  if (hopping || !current) {
+  if (view === 'quiz' || !result) {
     return (
       <Pond
-        onDone={(next) => {
-          onAnswers(next)
-          setHops(0)
-          setHopping(false)
+        onDone={(picks, cohort) => {
+          onSave({ picks, result: cohort })
+          setView('result')
         }}
       />
     )
   }
 
-  const major = majorById(current.major)
-  const others = tracksForMajor(current.major)
+  if (view === 'cohort' && cohortById(cohortId)) {
+    return (
+      <CohortPage
+        key={cohortId}
+        cohort={cohortById(cohortId)}
+        backLabel="← Back to your results"
+        onBack={() => setView('result')}
+        onJoin={onJoin}
+      />
+    )
+  }
 
   return (
-    <section className="page track-page">
-      <header className="result-head">
-        <p className="eyebrow">Sample track · {major.label}</p>
-        <h1>{current.title}</h1>
-        <p className="lede tight">{current.summary}</p>
-        <div className="chips tight" role="group" aria-label={`Other ${major.label} tracks`}>
-          {others.map((item) => (
-            <button
-              type="button"
-              key={item.id}
-              className={`chip ${item.id === current.id ? 'on' : ''}`}
-              aria-pressed={item.id === current.id}
-              onClick={() => {
-                const focus = major.focuses.find((entry) => entry.track === item.id)
-                onAnswers({ major: major.id, focus: focus?.id, track: item.id })
-                setHops(0)
-              }}
-            >
-              {item.title}
-            </button>
-          ))}
-        </div>
-        <button className="link-btn" type="button" onClick={() => setHopping(true)}>
-          ← Pick a different major
-        </button>
-      </header>
-
-      <TrackMap key={current.id} track={current} onProgress={onProgress} />
-
-      <p className="fine sample-note">
-        Sample data for a class prototype. Real tracks will come from professionals 5–7 years into
-        their careers. Passage shows realistic paths; it doesn’t promise any job.
-      </p>
-
-      {hops >= 2 && (
-        <button className="banner" type="button" onClick={() => onJoin(`track:${current.id}`)}>
-          <span>Want to map your path with others, guided by people 5–7 years ahead?</span>
-          <strong>Join the cohort →</strong>
-        </button>
-      )}
-    </section>
+    <QuizResult
+      picks={saved.picks}
+      cohortId={result.id}
+      onOpen={(id) => {
+        setCohortId(id)
+        setView('cohort')
+      }}
+      onRetake={() => setView('quiz')}
+    />
   )
 }

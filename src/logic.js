@@ -2,6 +2,9 @@ import { COHORTS, FIELDS, PROFESSIONALS, QUIZ } from './data.js'
 
 export const fieldById = (id) => FIELDS.find((field) => field.id === id) || null
 export const cohortById = (id) => COHORTS.find((cohort) => cohort.id === id) || null
+// "a Biology major", "an Economics major"
+export const aMajor = (major) => `${/^[AEIOU]/i.test(major) ? 'an' : 'a'} ${major} major`
+
 export const prosInCohort = (id) => PROFESSIONALS.filter((pro) => pro.cohort === id)
 
 // Follows the user's answers through the question tree.
