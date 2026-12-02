@@ -1,0 +1,197 @@
+{
+  "_SAMPLE_DATA": "SAMPLE DATA ONLY for a class prototype. Swap in real content later.",
+  "cohorts": [
+    {
+      "id": "hls-consultants",
+      "field": "health",
+      "name": "Healthcare & Life Sciences Consultants",
+      "oneLine": "Use data and strategy to fix how hospitals, insurers and drug companies work."
+    },
+    {
+      "id": "health-tech",
+      "field": "health",
+      "name": "Health Tech Builders",
+      "oneLine": "Build the apps and tools that patients and clinicians use every day."
+    },
+    {
+      "id": "clinical-research",
+      "field": "health",
+      "name": "Clinical Research & Discovery",
+      "oneLine": "Run the studies and lab work behind new treatments."
+    },
+    {
+      "id": "patient-care",
+      "field": "health",
+      "name": "Patient Care Pathways",
+      "oneLine": "Work directly with patients, often after more training like nursing or PA school."
+    },
+    {
+      "id": "brand-marketers",
+      "field": "business",
+      "name": "Brand & Content Marketers",
+      "oneLine": "Shape how people see a brand through campaigns, content and social."
+    },
+    {
+      "id": "growth-marketers",
+      "field": "business",
+      "name": "Growth & Analytics Marketers",
+      "oneLine": "Run experiments and use data to grow a product’s customers."
+    },
+    {
+      "id": "sales-partnerships",
+      "field": "business",
+      "name": "Sales & Partnerships",
+      "oneLine": "Build relationships, win customers and close deals."
+    },
+    {
+      "id": "ops-strategy",
+      "field": "business",
+      "name": "Operations & Strategy",
+      "oneLine": "Make companies run better, from supply chains to big strategic bets."
+    },
+    {
+      "id": "ib-pe",
+      "field": "finance",
+      "name": "Investment Banking & Private Equity",
+      "oneLine": "Advise on and invest in companies through deals, models and long hours."
+    },
+    {
+      "id": "corp-finance",
+      "field": "finance",
+      "name": "Corporate Finance",
+      "oneLine": "Plan budgets and forecasts from inside a company."
+    },
+    {
+      "id": "fintech",
+      "field": "finance",
+      "name": "Fintech Builders",
+      "oneLine": "Mix finance and technology at payments, lending and investing startups."
+    },
+    {
+      "id": "software-eng",
+      "field": "tech",
+      "name": "Software Engineers",
+      "oneLine": "Write the code behind apps, websites and systems."
+    },
+    {
+      "id": "product-managers",
+      "field": "tech",
+      "name": "Product Managers",
+      "oneLine": "Decide what gets built and why, working between users and engineers."
+    },
+    {
+      "id": "data-ai",
+      "field": "tech",
+      "name": "Data & AI",
+      "oneLine": "Turn data into answers, models and AI features."
+    },
+    {
+      "id": "ux-research",
+      "field": "psych",
+      "name": "UX Researchers",
+      "oneLine": "Study how people use products and turn that into better design."
+    },
+    {
+      "id": "people-hr",
+      "field": "psych",
+      "name": "People & HR",
+      "oneLine": "Recruit, develop and support the people inside organizations."
+    },
+    {
+      "id": "counseling",
+      "field": "psych",
+      "name": "Counseling & Mental Health",
+      "oneLine": "Support people’s mental health, usually after graduate training."
+    },
+    {
+      "id": "product-engineers",
+      "field": "engineering",
+      "name": "Mechanical & Product Engineers",
+      "oneLine": "Design and test physical products, from devices to vehicles."
+    },
+    {
+      "id": "civil-infra",
+      "field": "engineering",
+      "name": "Civil & Infrastructure Engineers",
+      "oneLine": "Plan and build roads, buildings, water and transit systems."
+    },
+    {
+      "id": "eng-project-leads",
+      "field": "engineering",
+      "name": "Engineering Project Leaders",
+      "oneLine": "Lead technical projects, teams and budgets from plan to launch."
+    },
+    {
+      "id": "teachers",
+      "field": "education",
+      "name": "Classroom Teachers",
+      "oneLine": "Teach and coach students in schools."
+    },
+    {
+      "id": "edtech",
+      "field": "education",
+      "name": "EdTech & Learning Design",
+      "oneLine": "Design courses, tools and apps that help people learn."
+    },
+    {
+      "id": "ed-policy",
+      "field": "education",
+      "name": "Education Nonprofits & Policy",
+      "oneLine": "Improve schools and access to education at scale."
+    },
+    {
+      "id": "designers",
+      "field": "arts",
+      "name": "Product & UX Designers",
+      "oneLine": "Design the screens and experiences people use."
+    },
+    {
+      "id": "media-producers",
+      "field": "arts",
+      "name": "Content & Media Producers",
+      "oneLine": "Make videos, podcasts, articles and social content."
+    },
+    {
+      "id": "creative-strategists",
+      "field": "arts",
+      "name": "Creative Strategists",
+      "oneLine": "Come up with the ideas behind ad campaigns and brands."
+    },
+    {
+      "id": "legal",
+      "field": "law",
+      "name": "Future Lawyers & Legal Careers",
+      "oneLine": "Paths into law, from paralegal work to law school and practice."
+    },
+    {
+      "id": "policy-analysts",
+      "field": "law",
+      "name": "Policy Analysts",
+      "oneLine": "Research problems and recommend what governments should do."
+    },
+    {
+      "id": "public-service",
+      "field": "law",
+      "name": "Public Service & Campaigns",
+      "oneLine": "Work in government offices, campaigns and advocacy groups."
+    },
+    {
+      "id": "corp-sustainability",
+      "field": "environment",
+      "name": "Corporate Sustainability",
+      "oneLine": "Help companies cut emissions and waste, and report on it."
+    },
+    {
+      "id": "clean-energy",
+      "field": "environment",
+      "name": "Clean Energy",
+      "oneLine": "Develop, finance and build solar, wind and battery projects."
+    },
+    {
+      "id": "conservation",
+      "field": "environment",
+      "name": "Conservation & Environmental Science",
+      "oneLine": "Protect land, water and wildlife through science and fieldwork."
+    }
+  ]
+}

@@ -1,0 +1,1114 @@
+{
+  "_SAMPLE_DATA": "SAMPLE DATA ONLY for a class prototype. Swap in real content later. Each question's answers either lead to another question ('next') or land on a cohort ('cohort'). 'field' marks the field an answer picks.",
+  "start": "start",
+  "fields": [
+    {
+      "id": "health",
+      "label": "Healthcare & Life Sciences",
+      "short": "Healthcare"
+    },
+    {
+      "id": "business",
+      "label": "Business & Marketing",
+      "short": "Business"
+    },
+    {
+      "id": "finance",
+      "label": "Finance",
+      "short": "Finance"
+    },
+    {
+      "id": "tech",
+      "label": "Technology & Computer Science",
+      "short": "Tech"
+    },
+    {
+      "id": "psych",
+      "label": "Psychology & Social Sciences",
+      "short": "Psychology"
+    },
+    {
+      "id": "engineering",
+      "label": "Engineering",
+      "short": "Engineering"
+    },
+    {
+      "id": "education",
+      "label": "Education",
+      "short": "Education"
+    },
+    {
+      "id": "arts",
+      "label": "Arts, Media & Design",
+      "short": "Arts & Media"
+    },
+    {
+      "id": "law",
+      "label": "Law & Government",
+      "short": "Law & Gov"
+    },
+    {
+      "id": "environment",
+      "label": "Environment & Sustainability",
+      "short": "Environment"
+    }
+  ],
+  "questions": {
+    "start": {
+      "text": "Your interest / major",
+      "answers": [
+        {
+          "id": "health",
+          "label": "Healthcare & Life Sciences",
+          "short": "Healthcare",
+          "field": "health",
+          "next": "health.q1"
+        },
+        {
+          "id": "business",
+          "label": "Business & Marketing",
+          "short": "Business",
+          "field": "business",
+          "next": "business.q1"
+        },
+        {
+          "id": "finance",
+          "label": "Finance",
+          "short": "Finance",
+          "field": "finance",
+          "next": "finance.q1"
+        },
+        {
+          "id": "tech",
+          "label": "Technology & Computer Science",
+          "short": "Tech",
+          "field": "tech",
+          "next": "tech.q1"
+        },
+        {
+          "id": "psych",
+          "label": "Psychology & Social Sciences",
+          "short": "Psychology",
+          "field": "psych",
+          "next": "psych.q1"
+        },
+        {
+          "id": "engineering",
+          "label": "Engineering",
+          "short": "Engineering",
+          "field": "engineering",
+          "next": "engineering.q1"
+        },
+        {
+          "id": "education",
+          "label": "Education",
+          "short": "Education",
+          "field": "education",
+          "next": "education.q1"
+        },
+        {
+          "id": "arts",
+          "label": "Arts, Media & Design",
+          "short": "Arts & Media",
+          "field": "arts",
+          "next": "arts.q1"
+        },
+        {
+          "id": "law",
+          "label": "Law & Government",
+          "short": "Law & Gov",
+          "field": "law",
+          "next": "law.q1"
+        },
+        {
+          "id": "environment",
+          "label": "Environment & Sustainability",
+          "short": "Environment",
+          "field": "environment",
+          "next": "environment.q1"
+        },
+        {
+          "id": "not-sure",
+          "label": "I’m not sure yet",
+          "short": "Not sure yet",
+          "field": "not_sure",
+          "next": "ns.q1"
+        }
+      ]
+    },
+    "ns.q1": {
+      "text": "Do you prefer working with people, data, things or ideas?",
+      "answers": [
+        {
+          "id": "people",
+          "label": "People",
+          "next": "ns.people"
+        },
+        {
+          "id": "data",
+          "label": "Data",
+          "next": "ns.data"
+        },
+        {
+          "id": "things",
+          "label": "Things",
+          "next": "ns.things"
+        },
+        {
+          "id": "ideas",
+          "label": "Ideas",
+          "next": "ns.ideas"
+        }
+      ]
+    },
+    "ns.people": {
+      "text": "Which sounds most like you?",
+      "answers": [
+        {
+          "id": "health",
+          "label": "Caring for people’s health",
+          "field": "health",
+          "next": "health.q1"
+        },
+        {
+          "id": "teach",
+          "label": "Helping people learn",
+          "field": "education",
+          "next": "education.q1"
+        },
+        {
+          "id": "minds",
+          "label": "Understanding how people think",
+          "field": "psych",
+          "next": "psych.q1"
+        },
+        {
+          "id": "persuade",
+          "label": "Persuading and connecting",
+          "field": "business",
+          "next": "business.q1"
+        }
+      ]
+    },
+    "ns.data": {
+      "text": "What would you rather dig into?",
+      "answers": [
+        {
+          "id": "money",
+          "label": "Money and markets",
+          "field": "finance",
+          "next": "finance.q1"
+        },
+        {
+          "id": "systems",
+          "label": "Software and systems",
+          "field": "tech",
+          "next": "tech.q1"
+        },
+        {
+          "id": "health",
+          "label": "Health and science",
+          "field": "health",
+          "next": "health.q1"
+        }
+      ]
+    },
+    "ns.things": {
+      "text": "What would you rather help build?",
+      "answers": [
+        {
+          "id": "machines",
+          "label": "Machines and structures",
+          "field": "engineering",
+          "next": "engineering.q1"
+        },
+        {
+          "id": "apps",
+          "label": "Apps and websites",
+          "field": "tech",
+          "next": "tech.q1"
+        },
+        {
+          "id": "planet",
+          "label": "Solutions for the planet",
+          "field": "environment",
+          "next": "environment.q1"
+        }
+      ]
+    },
+    "ns.ideas": {
+      "text": "Where would you want your ideas to go?",
+      "answers": [
+        {
+          "id": "art",
+          "label": "Art, stories and design",
+          "field": "arts",
+          "next": "arts.q1"
+        },
+        {
+          "id": "laws",
+          "label": "Laws and public policy",
+          "field": "law",
+          "next": "law.q1"
+        },
+        {
+          "id": "brands",
+          "label": "Brands and campaigns",
+          "field": "business",
+          "next": "business.q1"
+        },
+        {
+          "id": "planet",
+          "label": "Protecting the environment",
+          "field": "environment",
+          "next": "environment.q1"
+        }
+      ]
+    },
+    "health.q1": {
+      "text": "What draws you to healthcare?",
+      "answers": [
+        {
+          "id": "patients",
+          "label": "Helping patients directly",
+          "short": "Helping patients",
+          "next": "health.patients"
+        },
+        {
+          "id": "systems",
+          "label": "Solving system-level problems",
+          "short": "System-level problems",
+          "next": "health.systems"
+        },
+        {
+          "id": "research",
+          "label": "Research and discovery",
+          "short": "Research",
+          "next": "health.research"
+        },
+        {
+          "id": "business",
+          "label": "The business side",
+          "short": "Business side",
+          "next": "health.business"
+        }
+      ]
+    },
+    "health.patients": {
+      "text": "Where do you picture yourself?",
+      "answers": [
+        {
+          "id": "bedside",
+          "label": "Hands-on with patients",
+          "short": "Hands-on",
+          "cohort": "patient-care"
+        },
+        {
+          "id": "studies",
+          "label": "Running studies that help patients",
+          "short": "Patient studies",
+          "cohort": "clinical-research"
+        },
+        {
+          "id": "apps",
+          "label": "Building tools patients use",
+          "short": "Patient tools",
+          "cohort": "health-tech"
+        }
+      ]
+    },
+    "health.systems": {
+      "text": "How do you like to work?",
+      "answers": [
+        {
+          "id": "strategy",
+          "label": "Analyzing data and strategy",
+          "short": "Data & strategy",
+          "cohort": "hls-consultants"
+        },
+        {
+          "id": "build",
+          "label": "Building products and tech",
+          "short": "Products & tech",
+          "cohort": "health-tech"
+        },
+        {
+          "id": "policy",
+          "label": "Shaping policy",
+          "short": "Policy",
+          "cohort": "policy-analysts"
+        }
+      ]
+    },
+    "health.research": {
+      "text": "Which part of research excites you?",
+      "answers": [
+        {
+          "id": "trials",
+          "label": "Running clinical trials",
+          "short": "Clinical trials",
+          "cohort": "clinical-research"
+        },
+        {
+          "id": "data",
+          "label": "Finding patterns in health data",
+          "short": "Health data",
+          "cohort": "data-ai"
+        }
+      ]
+    },
+    "health.business": {
+      "text": "What sounds more fun?",
+      "answers": [
+        {
+          "id": "advise",
+          "label": "Advising hospitals and drug companies",
+          "short": "Advising",
+          "cohort": "hls-consultants"
+        },
+        {
+          "id": "startup",
+          "label": "Growing a health startup",
+          "short": "Health startup",
+          "cohort": "health-tech"
+        }
+      ]
+    },
+    "business.q1": {
+      "text": "What part of business pulls you in?",
+      "answers": [
+        {
+          "id": "story",
+          "label": "Telling a brand’s story",
+          "short": "Brand story",
+          "next": "business.story"
+        },
+        {
+          "id": "numbers",
+          "label": "Figuring out what’s working",
+          "short": "What’s working",
+          "next": "business.numbers"
+        },
+        {
+          "id": "people",
+          "label": "Meeting and persuading people",
+          "short": "Persuading people",
+          "next": "business.people"
+        },
+        {
+          "id": "strategy",
+          "label": "Big-picture strategy",
+          "short": "Strategy",
+          "next": "business.strategy"
+        }
+      ]
+    },
+    "business.story": {
+      "text": "How do you like to work?",
+      "answers": [
+        {
+          "id": "create",
+          "label": "Creating content and campaigns",
+          "short": "Content",
+          "cohort": "brand-marketers"
+        },
+        {
+          "id": "ideas",
+          "label": "Coming up with big creative ideas",
+          "short": "Big ideas",
+          "cohort": "creative-strategists"
+        }
+      ]
+    },
+    "business.numbers": {
+      "text": "How do you like to work?",
+      "answers": [
+        {
+          "id": "experiments",
+          "label": "Running experiments with data",
+          "short": "Experiments",
+          "cohort": "growth-marketers"
+        },
+        {
+          "id": "fix",
+          "label": "Fixing how the company runs",
+          "short": "Fixing operations",
+          "cohort": "ops-strategy"
+        }
+      ]
+    },
+    "business.people": {
+      "text": "Which sounds better?",
+      "answers": [
+        {
+          "id": "deals",
+          "label": "Closing deals",
+          "short": "Closing deals",
+          "cohort": "sales-partnerships"
+        },
+        {
+          "id": "partners",
+          "label": "Building long-term partnerships",
+          "short": "Partnerships",
+          "cohort": "sales-partnerships"
+        },
+        {
+          "id": "brand",
+          "label": "Getting people excited about a brand",
+          "short": "Brand buzz",
+          "cohort": "brand-marketers"
+        }
+      ]
+    },
+    "business.strategy": {
+      "text": "Where would you rather work?",
+      "answers": [
+        {
+          "id": "inside",
+          "label": "Inside one company, making it better",
+          "short": "Inside a company",
+          "cohort": "ops-strategy"
+        },
+        {
+          "id": "advise",
+          "label": "Advising many companies",
+          "short": "Advising",
+          "cohort": "hls-consultants"
+        }
+      ]
+    },
+    "finance.q1": {
+      "text": "What draws you to finance?",
+      "answers": [
+        {
+          "id": "deals",
+          "label": "Big deals and fast pace",
+          "short": "Big deals",
+          "next": "finance.deals"
+        },
+        {
+          "id": "inside",
+          "label": "Helping one company make decisions",
+          "short": "Company decisions",
+          "next": "finance.inside"
+        },
+        {
+          "id": "tech",
+          "label": "Where money meets technology",
+          "short": "Money + tech",
+          "next": "finance.tech"
+        }
+      ]
+    },
+    "finance.deals": {
+      "text": "Which sounds more like you?",
+      "answers": [
+        {
+          "id": "advise",
+          "label": "Advising on mergers and deals",
+          "short": "Advising deals",
+          "cohort": "ib-pe"
+        },
+        {
+          "id": "invest",
+          "label": "Picking companies to invest in",
+          "short": "Investing",
+          "cohort": "ib-pe"
+        }
+      ]
+    },
+    "finance.inside": {
+      "text": "How do you like to work?",
+      "answers": [
+        {
+          "id": "plan",
+          "label": "Planning budgets and forecasts",
+          "short": "Budgets",
+          "cohort": "corp-finance"
+        },
+        {
+          "id": "strategy",
+          "label": "Shaping overall strategy",
+          "short": "Strategy",
+          "cohort": "ops-strategy"
+        }
+      ]
+    },
+    "finance.tech": {
+      "text": "How do you like to work?",
+      "answers": [
+        {
+          "id": "build",
+          "label": "Building financial products",
+          "short": "Products",
+          "cohort": "fintech"
+        },
+        {
+          "id": "data",
+          "label": "Analyzing financial data",
+          "short": "Data",
+          "cohort": "data-ai"
+        }
+      ]
+    },
+    "tech.q1": {
+      "text": "What do you enjoy most about tech?",
+      "answers": [
+        {
+          "id": "build",
+          "label": "Building things that work",
+          "short": "Building",
+          "next": "tech.build"
+        },
+        {
+          "id": "users",
+          "label": "Figuring out what people need",
+          "short": "People’s needs",
+          "next": "tech.users"
+        },
+        {
+          "id": "data",
+          "label": "Patterns, data and AI",
+          "short": "Data & AI",
+          "next": "tech.data"
+        }
+      ]
+    },
+    "tech.build": {
+      "text": "How do you like to work?",
+      "answers": [
+        {
+          "id": "code",
+          "label": "Writing code",
+          "short": "Coding",
+          "cohort": "software-eng"
+        },
+        {
+          "id": "devices",
+          "label": "Physical devices and hardware",
+          "short": "Hardware",
+          "cohort": "product-engineers"
+        }
+      ]
+    },
+    "tech.users": {
+      "text": "How do you like to work?",
+      "answers": [
+        {
+          "id": "decide",
+          "label": "Deciding what gets built",
+          "short": "Deciding",
+          "cohort": "product-managers"
+        },
+        {
+          "id": "design",
+          "label": "Designing how it looks and feels",
+          "short": "Design",
+          "cohort": "designers"
+        },
+        {
+          "id": "research",
+          "label": "Watching and interviewing users",
+          "short": "User research",
+          "cohort": "ux-research"
+        }
+      ]
+    },
+    "tech.data": {
+      "text": "What sounds more fun?",
+      "answers": [
+        {
+          "id": "models",
+          "label": "Building models and AI features",
+          "short": "AI models",
+          "cohort": "data-ai"
+        },
+        {
+          "id": "money",
+          "label": "Using data in finance",
+          "short": "Finance data",
+          "cohort": "fintech"
+        }
+      ]
+    },
+    "psych.q1": {
+      "text": "What fascinates you about people?",
+      "answers": [
+        {
+          "id": "products",
+          "label": "How people use products",
+          "short": "Using products",
+          "next": "psych.products"
+        },
+        {
+          "id": "work",
+          "label": "How people work together",
+          "short": "Work life",
+          "next": "psych.work"
+        },
+        {
+          "id": "wellbeing",
+          "label": "Mental health and well-being",
+          "short": "Well-being",
+          "next": "psych.wellbeing"
+        },
+        {
+          "id": "society",
+          "label": "How groups and societies work",
+          "short": "Society",
+          "next": "psych.society"
+        }
+      ]
+    },
+    "psych.products": {
+      "text": "How do you like to work?",
+      "answers": [
+        {
+          "id": "study",
+          "label": "Studying behavior",
+          "short": "Studying behavior",
+          "cohort": "ux-research"
+        },
+        {
+          "id": "design",
+          "label": "Designing experiences",
+          "short": "Designing",
+          "cohort": "designers"
+        }
+      ]
+    },
+    "psych.work": {
+      "text": "Which sounds better?",
+      "answers": [
+        {
+          "id": "hire",
+          "label": "Finding and hiring great people",
+          "short": "Hiring",
+          "cohort": "people-hr"
+        },
+        {
+          "id": "grow",
+          "label": "Helping employees grow",
+          "short": "Growing people",
+          "cohort": "people-hr"
+        }
+      ]
+    },
+    "psych.wellbeing": {
+      "text": "Where do you picture yourself?",
+      "answers": [
+        {
+          "id": "counsel",
+          "label": "Talking one-on-one with clients",
+          "short": "One-on-one",
+          "cohort": "counseling"
+        },
+        {
+          "id": "research",
+          "label": "Researching treatments",
+          "short": "Research",
+          "cohort": "clinical-research"
+        }
+      ]
+    },
+    "psych.society": {
+      "text": "How do you like to work?",
+      "answers": [
+        {
+          "id": "policy",
+          "label": "Turning research into policy",
+          "short": "Policy",
+          "cohort": "policy-analysts"
+        },
+        {
+          "id": "market",
+          "label": "Understanding customers for brands",
+          "short": "Customers",
+          "cohort": "brand-marketers"
+        }
+      ]
+    },
+    "engineering.q1": {
+      "text": "What kind of engineering problems excite you?",
+      "answers": [
+        {
+          "id": "products",
+          "label": "Designing products people hold",
+          "short": "Products",
+          "next": "engineering.products"
+        },
+        {
+          "id": "cities",
+          "label": "Building cities and infrastructure",
+          "short": "Infrastructure",
+          "next": "engineering.cities"
+        },
+        {
+          "id": "energy",
+          "label": "Energy and the climate",
+          "short": "Energy",
+          "next": "engineering.energy"
+        }
+      ]
+    },
+    "engineering.products": {
+      "text": "How do you like to work?",
+      "answers": [
+        {
+          "id": "design",
+          "label": "Designing and testing parts",
+          "short": "Design & test",
+          "cohort": "product-engineers"
+        },
+        {
+          "id": "lead",
+          "label": "Leading the team that ships it",
+          "short": "Leading",
+          "cohort": "eng-project-leads"
+        }
+      ]
+    },
+    "engineering.cities": {
+      "text": "How do you like to work?",
+      "answers": [
+        {
+          "id": "design",
+          "label": "Designing structures and systems",
+          "short": "Design",
+          "cohort": "civil-infra"
+        },
+        {
+          "id": "manage",
+          "label": "Managing big projects on site",
+          "short": "Managing projects",
+          "cohort": "eng-project-leads"
+        }
+      ]
+    },
+    "engineering.energy": {
+      "text": "Which sounds better?",
+      "answers": [
+        {
+          "id": "projects",
+          "label": "Building solar and wind projects",
+          "short": "Clean energy",
+          "cohort": "clean-energy"
+        },
+        {
+          "id": "water",
+          "label": "Water and environmental systems",
+          "short": "Water systems",
+          "cohort": "civil-infra"
+        }
+      ]
+    },
+    "education.q1": {
+      "text": "What draws you to education?",
+      "answers": [
+        {
+          "id": "students",
+          "label": "Working with students every day",
+          "short": "Students",
+          "next": "education.students"
+        },
+        {
+          "id": "tools",
+          "label": "Making learning better with tools",
+          "short": "Learning tools",
+          "next": "education.tools"
+        },
+        {
+          "id": "access",
+          "label": "Fixing who gets a good education",
+          "short": "Access",
+          "next": "education.access"
+        }
+      ]
+    },
+    "education.students": {
+      "text": "Which age group sounds fun?",
+      "answers": [
+        {
+          "id": "kids",
+          "label": "Kids and teens in a classroom",
+          "short": "Classroom",
+          "cohort": "teachers"
+        },
+        {
+          "id": "adults",
+          "label": "Adults learning new skills",
+          "short": "Adult learners",
+          "cohort": "edtech"
+        }
+      ]
+    },
+    "education.tools": {
+      "text": "How do you like to work?",
+      "answers": [
+        {
+          "id": "design",
+          "label": "Designing courses and lessons",
+          "short": "Course design",
+          "cohort": "edtech"
+        },
+        {
+          "id": "build",
+          "label": "Building learning apps",
+          "short": "Learning apps",
+          "cohort": "software-eng"
+        }
+      ]
+    },
+    "education.access": {
+      "text": "How do you like to work?",
+      "answers": [
+        {
+          "id": "programs",
+          "label": "Running programs at a nonprofit",
+          "short": "Nonprofits",
+          "cohort": "ed-policy"
+        },
+        {
+          "id": "policy",
+          "label": "Changing education policy",
+          "short": "Policy",
+          "cohort": "policy-analysts"
+        }
+      ]
+    },
+    "arts.q1": {
+      "text": "What kind of creative work do you love?",
+      "answers": [
+        {
+          "id": "visual",
+          "label": "Visual design",
+          "short": "Visual design",
+          "next": "arts.visual"
+        },
+        {
+          "id": "stories",
+          "label": "Telling stories",
+          "short": "Stories",
+          "next": "arts.stories"
+        },
+        {
+          "id": "ideas",
+          "label": "Big creative ideas",
+          "short": "Big ideas",
+          "next": "arts.ideas"
+        }
+      ]
+    },
+    "arts.visual": {
+      "text": "What would you rather design?",
+      "answers": [
+        {
+          "id": "apps",
+          "label": "Apps and websites",
+          "short": "Apps & websites",
+          "cohort": "designers"
+        },
+        {
+          "id": "products",
+          "label": "Physical products",
+          "short": "Physical products",
+          "cohort": "product-engineers"
+        }
+      ]
+    },
+    "arts.stories": {
+      "text": "Which format?",
+      "answers": [
+        {
+          "id": "video",
+          "label": "Video, podcasts and social",
+          "short": "Video & social",
+          "cohort": "media-producers"
+        },
+        {
+          "id": "writing",
+          "label": "Writing and editing",
+          "short": "Writing",
+          "cohort": "media-producers"
+        },
+        {
+          "id": "brands",
+          "label": "Stories for brands",
+          "short": "Brand stories",
+          "cohort": "brand-marketers"
+        }
+      ]
+    },
+    "arts.ideas": {
+      "text": "How do you like to work?",
+      "answers": [
+        {
+          "id": "campaigns",
+          "label": "Dreaming up campaigns",
+          "short": "Campaigns",
+          "cohort": "creative-strategists"
+        },
+        {
+          "id": "strategy",
+          "label": "Mixing creativity with strategy",
+          "short": "Creative strategy",
+          "cohort": "creative-strategists"
+        }
+      ]
+    },
+    "law.q1": {
+      "text": "What draws you to law and government?",
+      "answers": [
+        {
+          "id": "justice",
+          "label": "Arguing a case and the law itself",
+          "short": "The law",
+          "next": "law.justice"
+        },
+        {
+          "id": "policy",
+          "label": "Solving problems with policy",
+          "short": "Policy",
+          "next": "law.policy"
+        },
+        {
+          "id": "campaigns",
+          "label": "Politics and campaigns",
+          "short": "Campaigns",
+          "next": "law.campaigns"
+        }
+      ]
+    },
+    "law.justice": {
+      "text": "Where would you start?",
+      "answers": [
+        {
+          "id": "lawschool",
+          "label": "Heading toward law school",
+          "short": "Law school",
+          "cohort": "legal"
+        },
+        {
+          "id": "compliance",
+          "label": "Legal work inside a company",
+          "short": "In-house legal",
+          "cohort": "legal"
+        }
+      ]
+    },
+    "law.policy": {
+      "text": "How do you like to work?",
+      "answers": [
+        {
+          "id": "research",
+          "label": "Researching and writing",
+          "short": "Research",
+          "cohort": "policy-analysts"
+        },
+        {
+          "id": "people",
+          "label": "Working with people and communities",
+          "short": "Communities",
+          "cohort": "public-service"
+        }
+      ]
+    },
+    "law.campaigns": {
+      "text": "What sounds more fun?",
+      "answers": [
+        {
+          "id": "campaign",
+          "label": "Working on campaigns",
+          "short": "Campaigns",
+          "cohort": "public-service"
+        },
+        {
+          "id": "office",
+          "label": "Working in a government office",
+          "short": "Government office",
+          "cohort": "public-service"
+        }
+      ]
+    },
+    "environment.q1": {
+      "text": "What part of the environment do you care about most?",
+      "answers": [
+        {
+          "id": "business",
+          "label": "Making companies greener",
+          "short": "Greener companies",
+          "next": "environment.business"
+        },
+        {
+          "id": "energy",
+          "label": "Clean energy",
+          "short": "Clean energy",
+          "next": "environment.energy"
+        },
+        {
+          "id": "nature",
+          "label": "Protecting nature",
+          "short": "Nature",
+          "next": "environment.nature"
+        }
+      ]
+    },
+    "environment.business": {
+      "text": "How do you like to work?",
+      "answers": [
+        {
+          "id": "strategy",
+          "label": "Strategy and reporting",
+          "short": "Strategy",
+          "cohort": "corp-sustainability"
+        },
+        {
+          "id": "supply",
+          "label": "Fixing supply chains",
+          "short": "Supply chains",
+          "cohort": "ops-strategy"
+        }
+      ]
+    },
+    "environment.energy": {
+      "text": "How do you like to work?",
+      "answers": [
+        {
+          "id": "build",
+          "label": "Developing projects",
+          "short": "Projects",
+          "cohort": "clean-energy"
+        },
+        {
+          "id": "finance",
+          "label": "Financing projects",
+          "short": "Financing",
+          "cohort": "clean-energy"
+        },
+        {
+          "id": "engineer",
+          "label": "Engineering the systems",
+          "short": "Engineering",
+          "cohort": "civil-infra"
+        }
+      ]
+    },
+    "environment.nature": {
+      "text": "How do you like to work?",
+      "answers": [
+        {
+          "id": "field",
+          "label": "Doing science outdoors",
+          "short": "Fieldwork",
+          "cohort": "conservation"
+        },
+        {
+          "id": "policy",
+          "label": "Writing environmental policy",
+          "short": "Policy",
+          "cohort": "policy-analysts"
+        }
+      ]
+    }
+  }
+}
