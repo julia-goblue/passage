@@ -44,3 +44,24 @@ export function PadSteps({ steps, current, small = false }) {
     </ol>
   )
 }
+
+// Makes the frog jump in a short arc from one point to another, then calls `then`.
+// Skips the animation for people who prefer reduced motion.
+export function hopFrog(frog, from, to, then) {
+  const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  if (!frog?.animate || !from || !to || still) {
+    then()
+    return
+  }
+  const dx = to.x - from.x
+  const dy = to.top - from.top
+  const lift = 44 + Math.min(Math.hypot(dx, dy) * 0.15, 40)
+  const frames = []
+  for (let i = 0; i <= 12; i += 1) {
+    const t = i / 12
+    const y = dy * t - lift * 4 * t * (1 - t)
+    frames.push({ transform: `translate(${dx * t}px, ${y}px) scale(${1 + 0.12 * Math.sin(Math.PI * t)})` })
+  }
+  const animation = frog.animate(frames, { duration: 480, easing: 'ease-in-out', fill: 'forwards' })
+  animation.onfinish = then
+}

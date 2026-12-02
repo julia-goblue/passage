@@ -1,20 +1,18 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { MAJOR_PADS, STYLES } from '../data.js'
-import { cohortOptions } from '../logic.js'
+import { MAJORS } from '../data.js'
+import { majorById } from '../logic.js'
 import { Frog } from './Pads.jsx'
 
 // The Career Path Explorer: a frog hops across three rows of lily pads,
-// from broad (major) to specific (cohort).
+// from broad (major) to more specific (what pulls you in). The last pad loads that career track.
 const HOPS = [
   { id: 'major', label: 'Your major' },
-  { id: 'style', label: 'How you like to work' },
-  { id: 'cohort', label: 'Your cohort' },
+  { id: 'focus', label: 'What pulls you in' },
 ]
 
 function optionsFor(index, picks) {
-  if (index === 0) return MAJOR_PADS
-  if (index === 1) return STYLES
-  return cohortOptions(picks[0], picks[1]).map((cohort) => ({ id: cohort.id, label: cohort.name }))
+  if (index === 0) return MAJORS
+  return majorById(picks[0])?.focuses || []
 }
 
 const keyFor = (index, id) => `${index}:${id}`
@@ -90,7 +88,8 @@ export default function Pond({ onDone }) {
       setPicks(next)
       if (index === HOPS.length - 1) {
         setFading(true)
-        setTimeout(() => onDone({ major: next[0], style: next[1], cohort: next[2] }), 650)
+        const focus = majorById(next[0]).focuses.find((item) => item.id === next[1])
+        setTimeout(() => onDone({ major: next[0], focus: next[1], track: focus.track }), 650)
       }
     })
   }
@@ -105,7 +104,7 @@ export default function Pond({ onDone }) {
       <header className="pond-head">
         <p className="eyebrow">Career Path Explorer · Free</p>
         <h1>Hop to your path.</h1>
-        <p className="sub">Three hops, from broad to specific.</p>
+        <p className="sub">Two hops to a career track. Then follow it pad by pad.</p>
       </header>
 
       <div className="pond" ref={pondRef}>

@@ -1,177 +1,79 @@
-import { useEffect, useState } from 'react'
-import Portrait from './Portrait.jsx'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import Pond from './Pond.jsx'
-import { PadTrail } from './Pads.jsx'
-import { NOTE_LIMIT } from '../data.js'
-import { cohortById, peopleIn, spotsLeft, yearsOut } from '../logic.js'
+import TrackMap from './TrackMap.jsx'
+import { majorById, trackById, tracksForMajor } from '../logic.js'
+import { track as log } from '../tracking.js'
 
-export default function Explore({ answers, notes, onAnswers, onNote, onProgram }) {
-  const cohort = cohortById(answers?.cohort)
-  const [hopping, setHopping] = useState(!cohort)
+export default function Explore({ answers, onAnswers, onJoin }) {
+  const current = trackById(answers?.track)
+  const [hopping, setHopping] = useState(!current)
+  const [hops, setHops] = useState(0)
+  const logged = useRef(null)
 
-  if (hopping || !cohort) {
+  useEffect(() => {
+    if (hopping || !current || logged.current === current.id) return
+    logged.current = current.id
+    log('track_viewed', { major: current.major, track: current.id, title: current.title })
+  }, [hopping, current])
+
+  const onProgress = useCallback((count) => setHops(count), [])
+
+  if (hopping || !current) {
     return (
       <Pond
         onDone={(next) => {
           onAnswers(next)
+          setHops(0)
           setHopping(false)
         }}
       />
     )
   }
 
+  const major = majorById(current.major)
+  const others = tracksForMajor(current.major)
+
   return (
-    <section className="page result">
+    <section className="page track-page">
       <header className="result-head">
-        <p className="eyebrow">Your cohort</p>
-        <h1>{cohort.youre}</h1>
-        <p className="lede tight">{cohort.oneLine}</p>
-        <div className="chips tight">
-          {cohort.roles.map((role) => (
-            <span className="pill" key={role}>
-              {role}
-            </span>
+        <p className="eyebrow">Sample track · {major.label}</p>
+        <h1>{current.title}</h1>
+        <p className="lede tight">{current.summary}</p>
+        <div className="chips tight" role="group" aria-label={`Other ${major.label} tracks`}>
+          {others.map((item) => (
+            <button
+              type="button"
+              key={item.id}
+              className={`chip ${item.id === current.id ? 'on' : ''}`}
+              aria-pressed={item.id === current.id}
+              onClick={() => {
+                const focus = major.focuses.find((entry) => entry.track === item.id)
+                onAnswers({ major: major.id, focus: focus?.id, track: item.id })
+                setHops(0)
+              }}
+            >
+              {item.title}
+            </button>
           ))}
         </div>
         <button className="link-btn" type="button" onClick={() => setHopping(true)}>
-          ← Hop somewhere else
+          ← Pick a different major
         </button>
       </header>
 
-      <People cohort={cohort} notes={notes} onNote={onNote} />
+      <TrackMap key={current.id} track={current} onProgress={onProgress} />
 
-      <button className="banner" type="button" onClick={onProgram}>
-        <span>Want to meet people like this in person?</span>
-        <strong>Join {cohort.name} cohort →</strong>
-      </button>
-    </section>
-  )
-}
+      <p className="fine sample-note">
+        Sample data for a class prototype. Real tracks will come from professionals 5–7 years into
+        their careers. Passage shows realistic paths; it doesn’t promise any job.
+      </p>
 
-function People({ cohort, notes, onNote }) {
-  const [open, setOpen] = useState(null)
-  const [more, setMore] = useState({})
-  const [draft, setDraft] = useState('')
-  const people = peopleIn(cohort.id).slice(0, 3)
-
-  useEffect(() => {
-    if (!open) return undefined
-    function onKey(event) {
-      if (event.key === 'Escape') setOpen(null)
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [open])
-
-  function send(event) {
-    event.preventDefault()
-    const text = draft.trim()
-    if (!text || !open) return
-    onNote(open.id, text)
-    setOpen(null)
-  }
-
-  return (
-    <>
-      <div className="cards">
-        {people.map((person) => {
-          const sent = notes[person.id]
-          const left = spotsLeft(person, notes)
-          const full = !sent && left === 0
-          const first = person.name.split(' ')[0]
-          return (
-            <article className="card" key={person.id}>
-              <Portrait person={person} />
-              <div className="card-body">
-                <p className="meta">{yearsOut(person)}</p>
-                <h2>{person.name}</h2>
-                <p className="quiet">
-                  {person.role} · {person.company}
-                </p>
-                <PadTrail items={person.path} label={`${first}’s path`} />
-
-                {more[person.id] && (
-                  <div className="more">
-                    <ul>
-                      {person.day.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                    <p>
-                      <strong>Ask about:</strong> {person.ask}
-                    </p>
-                  </div>
-                )}
-                <button
-                  className="link-btn small"
-                  type="button"
-                  aria-expanded={Boolean(more[person.id])}
-                  onClick={() => setMore((current) => ({ ...current, [person.id]: !current[person.id] }))}
-                >
-                  {more[person.id] ? 'Less' : 'More'}
-                </button>
-
-                {sent && <p className="sent">Note sent.</p>}
-              </div>
-              <div className="card-action">
-                <button
-                  className={`btn ${full || sent ? 'ghost' : 'solid'}`}
-                  type="button"
-                  disabled={full}
-                  onClick={() => {
-                    setOpen(person)
-                    setDraft(sent || '')
-                  }}
-                >
-                  {sent ? 'Edit note' : full ? 'Full this week' : 'Reach out'}
-                </button>
-                <p className="spots">
-                  {full ? 'Opens Monday' : `${left} ${left === 1 ? 'spot' : 'spots'} left this week`}
-                </p>
-              </div>
-            </article>
-          )
-        })}
-      </div>
-
-      {open && (
-        <div className="scrim" role="presentation" onClick={() => setOpen(null)}>
-          <form
-            className="sheet"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="note-title"
-            onClick={(event) => event.stopPropagation()}
-            onSubmit={send}
-          >
-            <h2 id="note-title">Write {open.name.split(' ')[0]}</h2>
-            <p className="quiet">Keep it short and specific. It’s free.</p>
-            <label className="field">
-              <span>Your note</span>
-              <textarea
-                rows={5}
-                maxLength={NOTE_LIMIT}
-                value={draft}
-                onChange={(event) => setDraft(event.target.value.slice(0, NOTE_LIMIT))}
-                placeholder={`Hi ${open.name.split(' ')[0]}, I’m curious how you got from ${open.path[1].toLowerCase()} to ${open.role.toLowerCase()}.`}
-                autoFocus
-              />
-            </label>
-            <p className={`char ${draft.length >= NOTE_LIMIT - 30 ? 'hot' : ''}`}>
-              {draft.length} / {NOTE_LIMIT}
-            </p>
-            <div className="sheet-actions">
-              <button className="btn ghost" type="button" onClick={() => setOpen(null)}>
-                Cancel
-              </button>
-              <button className="btn solid" type="submit" disabled={!draft.trim()}>
-                Send note
-              </button>
-            </div>
-            <p className="fine">Preview only. Notes stay on this device.</p>
-          </form>
-        </div>
+      {hops >= 2 && (
+        <button className="banner" type="button" onClick={() => onJoin(`track:${current.id}`)}>
+          <span>Want to map your path with others, guided by people 5–7 years ahead?</span>
+          <strong>Join the cohort →</strong>
+        </button>
       )}
-    </>
+    </section>
   )
 }
