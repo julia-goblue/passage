@@ -4,9 +4,13 @@ import PadDetail from './PadDetail.jsx'
 import { edges, padRows } from '../logic.js'
 import { track as log } from '../tracking.js'
 
-// A career track drawn as lily pads, top (college) to bottom (5–7 years in).
-// Some pads branch into 2–3 next pads. The frog jumps along the route you choose.
-export default function TrackMap({ track, onProgress }) {
+// A career path drawn as lily pads, top (college) to bottom (5–7 years in).
+// Pads shift left and right when someone switched fields, went back to school or
+// moved sideways. If a pad lists 2–3 next pads, the frog can branch.
+// `context` is added to every tracking event (e.g. which cohort and professional).
+const SHIFTS = new Set(['Switched fields', 'Back to school', 'Moved sideways', 'Changed companies'])
+
+export default function TrackMap({ track, context = {}, onProgress }) {
   const [path, setPath] = useState([track.start])
   const [open, setOpen] = useState(null)
   const [busy, setBusy] = useState(false)
@@ -21,6 +25,7 @@ export default function TrackMap({ track, onProgress }) {
   const current = path[path.length - 1]
   const reachable = track.pads[current].next
   const theirs = new Set(track.theirPath)
+  const branches = Object.values(track.pads).some((pad) => pad.next.length > 1)
 
   function spot(id) {
     const pad = pads.current[id]
@@ -68,11 +73,11 @@ export default function TrackMap({ track, onProgress }) {
 
   function choose(id) {
     if (busy) return
-    log('lily_pad_clicked', { major: track.major, track: track.id, pad: id, role: track.pads[id].role })
+    log('lily_pad_clicked', { ...context, pad: id, role: track.pads[id].role })
 
     if (reachable.includes(id)) {
       if (reachable.length > 1) {
-        log('branch_chosen', { major: track.major, track: track.id, from: current, to: id, role: track.pads[id].role })
+        log('branch_chosen', { ...context, from: current, to: id, role: track.pads[id].role })
       }
       jump(id, [...path, id])
       return
@@ -97,9 +102,13 @@ export default function TrackMap({ track, onProgress }) {
     <div className={`track-layout ${open ? 'sheet-open' : ''}`}>
       <div>
         <div className="map-tools">
-          <p className="legend">
-            <i className="key theirs" /> Their path <i className="key other" /> Other routes people took
-          </p>
+          {branches ? (
+            <p className="legend">
+              <i className="key theirs" /> Their path <i className="key other" /> Other routes people took
+            </p>
+          ) : (
+            <p className="legend">Tap the next pad to hop. Pads shift sideways when they changed direction.</p>
+          )}
           <button className="link-btn" type="button" disabled={path.length < 2 || busy} onClick={back}>
             ← Back one pad
           </button>
@@ -128,11 +137,13 @@ export default function TrackMap({ track, onProgress }) {
                     key={id}
                     ref={(el) => (pads.current[id] = el)}
                     className={`pad map-pad ${state} ${theirs.has(id) ? 'theirs' : ''} ${open === id ? 'open' : ''}`}
+                    style={{ '--lane': pad.lane || 0 }}
                     aria-pressed={open === id}
                     onClick={() => choose(id)}
                   >
                     <span className="pad-role">{pad.role}</span>
                     <small>{pad.when}</small>
+                    {SHIFTS.has(pad.hop) && <em className="hop-tag">{pad.hop}</em>}
                   </button>
                 )
               })}

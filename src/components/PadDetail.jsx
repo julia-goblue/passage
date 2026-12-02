@@ -19,7 +19,8 @@ export default function PadDetail({ track, id, isCurrent, theirs, onJump, onBack
         ×
       </button>
       <p className="eyebrow">
-        {pad.when} · {theirs ? 'Their path' : 'Another route'}
+        {pad.when}
+        {pad.hop ? ` · ${pad.hop}` : theirs ? ' · Their path' : ' · Another route'}
       </p>
       <h2>{pad.role}</h2>
       <p className="quiet">{pad.companyType}</p>
@@ -40,7 +41,7 @@ export default function PadDetail({ track, id, isCurrent, theirs, onJump, onBack
 
       {isCurrent && options.length > 0 && (
         <>
-          <p className="group-label">{options.length > 1 ? `${options.length} ways to jump from here` : 'Next jump'}</p>
+          <p className="group-label">{options.length > 1 ? `${options.length} ways to hop from here` : 'Next hop'}</p>
           <div className="jumps">
             {options.map(([next, nextPad]) => (
               <button className="jump" type="button" key={next} onClick={() => onJump(next)}>
@@ -54,10 +55,10 @@ export default function PadDetail({ track, id, isCurrent, theirs, onJump, onBack
 
       {isCurrent && options.length === 0 && (
         <p className="end-note">
-          End of this route.{' '}
+          {theirs ? 'This is where they are today.' : 'End of this route.'}{' '}
           {onBack && (
             <button className="link-btn" type="button" onClick={onBack}>
-              Hop back and try another branch
+              Hop back one pad
             </button>
           )}
         </p>
