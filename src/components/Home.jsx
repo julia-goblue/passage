@@ -1,19 +1,21 @@
-export default function Home({ answers, onExplore, onProgram }) {
+export default function Home({ answers, onExplore, onJoin }) {
   return (
     <section className="home">
       <h1>
-        Advice from people <em>a few years ahead.</em>
+        See the real paths of people <em>a few years ahead.</em>
       </h1>
-      <p className="lede">See what jobs really involve, then meet the people doing them.</p>
+      <p className="lede">
+        Follow career tracks step by step, from college to five to seven years in, and map out your own.
+      </p>
       <div className="hero-actions">
         <button className="btn solid big" type="button" onClick={onExplore}>
-          {answers ? 'See your path' : 'Find your path'} <span className="free">Free</span>
+          {answers ? 'Back to your track' : 'Find your path'} <span className="free">Free</span>
         </button>
-        <button className="btn ghost big" type="button" onClick={onProgram}>
-          Join a cohort
+        <button className="btn ghost big" type="button" onClick={onJoin}>
+          Join the cohort
         </button>
       </div>
-      <p className="fine">From 50 interviews: almost every grad said they felt “behind.”</p>
+      <p className="fine">Clarity and a head start. Not a job guarantee.</p>
     </section>
   )
 }

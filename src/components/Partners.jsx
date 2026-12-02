@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { COHORTS } from '../data.js'
+import { MAJORS } from '../data.js'
 
 export default function Partners({ partner, onSubmit }) {
   return (
@@ -21,7 +21,7 @@ export default function Partners({ partner, onSubmit }) {
           <h2>Host a trek</h2>
           <ul className="includes">
             <li>We bring 8 to 12 grads who applied and were accepted into a cohort in your field.</li>
-            <li>Your employees one to four years in lead the day. Grads relate to them most.</li>
+            <li>Your employees five to seven years in lead the day.</li>
             <li>You build a pipeline of people you’ve already met in person.</li>
             <li>Companies pay a hosting fee. We handle applications, scheduling, and travel.</li>
           </ul>
@@ -29,10 +29,10 @@ export default function Partners({ partner, onSubmit }) {
         </article>
 
         <article className="dossier">
-          <p className="eyebrow">Early-career professionals</p>
+          <p className="eyebrow">Mid-level professionals (5–7 years in)</p>
           <h2>Share your path</h2>
           <ul className="includes">
-            <li>Tell students what your job really involves and how you got there.</li>
+            <li>Share each step of your career track, and the advice you’d give at each one.</li>
             <li>Choose how many requests you’ll take each week. We never send more than that.</li>
             <li>Help people who are where you were a few years ago.</li>
           </ul>
@@ -44,7 +44,7 @@ export default function Partners({ partner, onSubmit }) {
 }
 
 function HostForm({ saved, onSubmit }) {
-  const [form, setForm] = useState({ company: '', email: '', cohort: COHORTS[0].id })
+  const [form, setForm] = useState({ company: '', email: '', field: MAJORS[0].id })
   if (saved) {
     return <p className="sent">Thanks, {saved.company}. We’ll be in touch about hosting a trek.</p>
   }
@@ -65,11 +65,11 @@ function HostForm({ saved, onSubmit }) {
         <input value={form.email} inputMode="email" onChange={(event) => setForm({ ...form, email: event.target.value })} />
       </label>
       <label className="field">
-        <span>Which cohort fits your team?</span>
-        <select value={form.cohort} onChange={(event) => setForm({ ...form, cohort: event.target.value })}>
-          {COHORTS.map((cohort) => (
-            <option key={cohort.id} value={cohort.id}>
-              {cohort.name}
+        <span>Which field fits your team?</span>
+        <select value={form.field} onChange={(event) => setForm({ ...form, field: event.target.value })}>
+          {MAJORS.map((major) => (
+            <option key={major.id} value={major.id}>
+              {major.label}
             </option>
           ))}
         </select>
