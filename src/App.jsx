@@ -3,9 +3,10 @@ import Home from './components/Home.jsx'
 import Explore from './components/Explore.jsx'
 import Partners from './components/Partners.jsx'
 import CohortModal from './components/CohortModal.jsx'
+import { cohortById } from './logic.js'
 import { track } from './tracking.js'
 
-const KEY = 'passage.v5'
+const KEY = 'passage.v6'
 
 function load() {
   try {
@@ -19,14 +20,15 @@ function load() {
 export default function App() {
   const [saved] = useState(load)
   const [view, setView] = useState('home')
-  const [answers, setAnswers] = useState(saved.answers ?? null)
+  const [quiz, setQuiz] = useState(saved.quiz ?? null)
   const [partner, setPartner] = useState(saved.partner ?? {})
-  const [joinFrom, setJoinFrom] = useState(null)
+  const [joining, setJoining] = useState(null)
+  const [exploreKey, setExploreKey] = useState(0)
   const lastView = useRef(null)
 
   useEffect(() => {
-    localStorage.setItem(KEY, JSON.stringify({ answers, partner }))
-  }, [answers, partner])
+    localStorage.setItem(KEY, JSON.stringify({ quiz, partner }))
+  }, [quiz, partner])
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -35,14 +37,15 @@ export default function App() {
     track('page_view', { page: view })
   }, [view])
 
-  const join = useCallback((from) => {
-    track('cohort_button_clicked', { from })
-    setJoinFrom(from)
+  // We only measure interest overall; the cohort is recorded when it's known.
+  const join = useCallback((from, cohortId = null) => {
+    track('cohort_join_clicked', { from, cohort: cohortId })
+    setJoining({ from, cohort: cohortById(cohortId) })
   }, [])
-  const closeJoin = useCallback(() => setJoinFrom(null), [])
+  const closeJoin = useCallback(() => setJoining(null), [])
 
   const links = [
-    ['home', 'Passage'],
+    ['home', 'Lilypath'],
     ['explore', 'Explore'],
     ['partners', 'For companies', 'Companies'],
   ]
@@ -56,7 +59,11 @@ export default function App() {
               key={id}
               type="button"
               className={`${id === 'home' ? 'wordmark' : 'nav-link'} ${view === id ? 'on' : ''}`}
-              onClick={() => setView(id)}
+              onClick={() => {
+                // Clicking Explore again returns to the start of the Explore flow.
+                if (id === 'explore') setExploreKey((value) => value + 1)
+                setView(id)
+              }}
             >
               {short ? (
                 <>
@@ -75,10 +82,8 @@ export default function App() {
         </button>
       </header>
 
-      {view === 'home' && (
-        <Home answers={answers} onExplore={() => setView('explore')} onJoin={() => join('home')} />
-      )}
-      {view === 'explore' && <Explore answers={answers} onAnswers={setAnswers} onJoin={join} />}
+      {view === 'home' && <Home answers={quiz} onExplore={() => setView('explore')} onJoin={() => join('home')} />}
+      {view === 'explore' && <Explore key={exploreKey} saved={quiz} onSave={setQuiz} onJoin={join} />}
       {view === 'partners' && (
         <Partners
           partner={partner}
@@ -86,7 +91,7 @@ export default function App() {
         />
       )}
 
-      {joinFrom && <CohortModal from={joinFrom} onClose={closeJoin} />}
+      {joining && <CohortModal from={joining.from} cohort={joining.cohort} onClose={closeJoin} />}
     </div>
   )
 }

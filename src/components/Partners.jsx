@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { MAJORS } from '../data.js'
+import { FIELDS } from '../data.js'
 
 export default function Partners({ partner, onSubmit }) {
   return (
@@ -9,7 +9,7 @@ export default function Partners({ partner, onSubmit }) {
           <p className="eyebrow">For companies & professionals</p>
           <h1>Meet future hires on your terms.</h1>
           <p className="lede tight">
-            Passage brings small, pre-screened cohorts of grads to you. It’s more targeted than a
+            Lilypath brings small, pre-screened cohorts of grads to you. It’s more targeted than a
             career fair, and your team only gives the time it chooses to.
           </p>
         </div>
@@ -44,7 +44,7 @@ export default function Partners({ partner, onSubmit }) {
 }
 
 function HostForm({ saved, onSubmit }) {
-  const [form, setForm] = useState({ company: '', email: '', field: MAJORS[0].id })
+  const [form, setForm] = useState({ company: '', email: '', field: FIELDS[0].id })
   if (saved) {
     return <p className="sent">Thanks, {saved.company}. We’ll be in touch about hosting a trek.</p>
   }
@@ -67,7 +67,7 @@ function HostForm({ saved, onSubmit }) {
       <label className="field">
         <span>Which field fits your team?</span>
         <select value={form.field} onChange={(event) => setForm({ ...form, field: event.target.value })}>
-          {MAJORS.map((major) => (
+          {FIELDS.map((major) => (
             <option key={major.id} value={major.id}>
               {major.label}
             </option>

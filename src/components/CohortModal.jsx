@@ -9,7 +9,7 @@ function validEmail(value) {
 }
 
 // Fake-door test: measures interest in a cohort program. No payment, no pricing.
-export default function CohortModal({ from, onClose }) {
+export default function CohortModal({ from, cohort, onClose }) {
   const [rating, setRating] = useState(null)
   const [email, setEmail] = useState('')
   const [done, setDone] = useState(false)
@@ -28,7 +28,7 @@ export default function CohortModal({ from, onClose }) {
     event.preventDefault()
     if (!rating || !emailOk) return
     const given = Boolean(email.trim())
-    log('cohort_interest_submitted', { rating, email_given: given, from })
+    log('cohort_interest_submitted', { rating, email_given: given, from, cohort: cohort?.id || null })
     if (given) saveEmail(email)
     setDone(true)
   }
@@ -54,11 +54,11 @@ export default function CohortModal({ from, onClose }) {
           </>
         ) : (
           <form onSubmit={submit}>
-            <h2 id="cohort-title">Join the cohort</h2>
+            <h2 id="cohort-title">{cohort ? `Join ${cohort.name}` : 'Join a cohort'}</h2>
             <p className="quiet">{COHORT_PITCH}</p>
 
             <fieldset className="rating">
-              <legend>How interested are you in joining a cohort like this?</legend>
+              <legend>How interested are you in joining {cohort ? 'this cohort' : 'a cohort like this'}?</legend>
               <div className="scale">
                 {SCALE.map((value) => (
                   <button
