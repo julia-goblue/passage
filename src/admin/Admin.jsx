@@ -101,7 +101,6 @@ export default function Admin() {
   const s = stats
   const clickOk = s.clickRate >= GOALS.clickRate
   const interestOk = s.ratingsCount > 0 && s.highShare >= GOALS.highInterest
-  const inPersonOk = s.inPerson >= GOALS.inPerson
 
   return (
     <main className="admin">
@@ -152,7 +151,6 @@ export default function Admin() {
             label="At least 50% of interest ratings are 4 or 5"
             value={s.ratingsCount ? `${pct(s.highShare)} now` : 'No ratings yet'}
           />
-          <Criterion ok={inPersonOk} label="At least 25 in-person participants (rubric)" value={`${s.inPerson} so far`} />
         </ul>
         {filter !== 'all' && <p className="fine">Showing {FILTERS.find(([id]) => id === filter)[1].toLowerCase()} visitors only.</p>}
       </section>
