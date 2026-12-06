@@ -2,7 +2,7 @@
 // Emails go to a separate "emails" table and are never stored with events.
 //
 // Every event carries: an anonymous session ID (random, kept in this browser),
-// the source tag from the link (?src=inperson or ?src=online), and a timestamp
+// the source tag from the link (?src=inperson, otherwise online), and a timestamp
 // that the database adds.
 
 const URL = import.meta.env.VITE_SUPABASE_URL
@@ -39,9 +39,9 @@ function readSource() {
   const clean = fromLink && fromLink.toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 32)
   try {
     if (clean) localStorage.setItem(SRC_KEY, clean)
-    return clean || localStorage.getItem(SRC_KEY) || 'direct'
+    return clean || localStorage.getItem(SRC_KEY) || 'online'
   } catch {
-    return clean || 'direct'
+    return clean || 'online'
   }
 }
 

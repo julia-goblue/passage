@@ -8,8 +8,19 @@ function count(list) {
   return Object.entries(totals).sort((a, b) => b[1] - a[1])
 }
 
+// Online is every visit that did not come in through the in-person link,
+// including visits with no ?src= tag.
+function isOnline(src) {
+  return src !== 'inperson'
+}
+
 export function computeStats(allEvents, emailsBySource = {}, filter = 'all') {
-  const events = filter === 'all' ? allEvents : allEvents.filter((event) => event.src === filter)
+  const events =
+    filter === 'all'
+      ? allEvents
+      : filter === 'online'
+        ? allEvents.filter((event) => isOnline(event.src))
+        : allEvents.filter((event) => event.src === filter)
   const sessions = new Map()
   for (const event of events) {
     if (!sessions.has(event.session_id)) sessions.set(event.session_id, [])
@@ -49,7 +60,9 @@ export function computeStats(allEvents, emailsBySource = {}, filter = 'all') {
   const emails =
     filter === 'all'
       ? Object.values(emailsBySource).reduce((sum, value) => sum + value, 0)
-      : emailsBySource[filter] || 0
+      : filter === 'online'
+        ? Object.entries(emailsBySource).reduce((sum, [src, value]) => sum + (isOnline(src) ? value : 0), 0)
+        : emailsBySource[filter] || 0
 
   const inPerson = new Set(allEvents.filter((event) => event.src === 'inperson').map((event) => event.session_id)).size
 
